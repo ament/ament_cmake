@@ -80,22 +80,60 @@ macro(_ament_package_xml dest_dir)
       "ament_package_xml() target 'Python3::Interpreter' must exist")
   endif()
   get_executable_path(_python_interpreter Python3::Interpreter CONFIGURE)
-  set(_cmd
-    "${_python_interpreter}"
-    "${ament_cmake_core_DIR}/core/package_xml_2_cmake.py"
-    "${PACKAGE_XML_DIRECTORY}/package.xml"
-    "${dest_dir}/package.cmake"
+  set(_package_xml "${PACKAGE_XML_DIRECTORY}/package.xml")
+  set(_generator "${ament_cmake_core_DIR}/core/package_xml_2_cmake.py")
+  set(_generated_file "${dest_dir}/package.cmake")
+
+  # reuse the output of a previous configure run if it is still valid
+  # to avoid spawning a Python process on every configure.
+  # The output depends on the interpreter, the generator, PYTHONPATH
+  # (location of catkin_pkg) and any environment variables referenced in
+  # condition attributes of the package.xml
+  set(_generated_key
+    "${_python_interpreter}|${_generator}|${_package_xml}|$ENV{PYTHONPATH}")
+  file(STRINGS "${_package_xml}" _condition_lines REGEX "condition=")
+  if(_condition_lines)
+    string(REGEX MATCHALL "\\$[A-Za-z_][A-Za-z0-9_]*" _condition_vars
+      "${_condition_lines}")
+    list(REMOVE_DUPLICATES _condition_vars)
+    list(SORT _condition_vars)
+    foreach(_condition_var ${_condition_vars})
+      string(SUBSTRING "${_condition_var}" 1 -1 _condition_var)
+      string(APPEND _generated_key "|${_condition_var}=$ENV{${_condition_var}}")
+    endforeach()
+  endif()
+
+  set(_regenerate TRUE)
+  if(
+    EXISTS "${_generated_file}" AND EXISTS "${_generated_file}.key" AND
+    NOT "${_package_xml}" IS_NEWER_THAN "${_generated_file}" AND
+    NOT "${_generator}" IS_NEWER_THAN "${_generated_file}"
   )
-  execute_process(
-    COMMAND ${_cmd}
-    RESULT_VARIABLE _res
-  )
-  if(NOT _res EQUAL 0)
-    string(REPLACE ";" " " _cmd_str "${_cmd}")
-    message(FATAL_ERROR
-      "execute_process(${_cmd_str}) returned error code ${_res}")
+    file(READ "${_generated_file}.key" _cached_key)
+    if(_cached_key STREQUAL _generated_key)
+      set(_regenerate FALSE)
+    endif()
+  endif()
+
+  if(_regenerate)
+    set(_cmd
+      "${_python_interpreter}"
+      "${_generator}"
+      "${_package_xml}"
+      "${_generated_file}"
+    )
+    execute_process(
+      COMMAND ${_cmd}
+      RESULT_VARIABLE _res
+    )
+    if(NOT _res EQUAL 0)
+      string(REPLACE ";" " " _cmd_str "${_cmd}")
+      message(FATAL_ERROR
+        "execute_process(${_cmd_str}) returned error code ${_res}")
+    endif()
+    file(WRITE "${_generated_file}.key" "${_generated_key}")
   endif()
 
   # load extracted variables into cmake
-  include(${dest_dir}/package.cmake)
+  include("${_generated_file}")
 endmacro()
