@@ -66,7 +66,7 @@ function(ament_add_gmock_test target)
   endif()
 
   set(executable "$<TARGET_FILE:${target}>")
-  set(result_file "${AMENT_TEST_RESULTS_DIR}/${PROJECT_NAME}/${target}.gtest.xml")
+  set(result_file "${AMENT_TEST_RESULTS_DIR}/${PROJECT_NAME}/${TEST_NAME}.gtest.xml")
   set(cmd
     "${executable}"
     "--gtest_output=xml:${result_file}")
