@@ -2,6 +2,11 @@
 Changelog for package ament_cmake_export_libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.3.16 (2026-12-09)
+-------------------
+* fix(ament_cmake_export_libraries): prevent lookup cache collisions (`#639 <https://github.com/ament/ament_cmake/issues/639>`_)
+* Contributors: Esteve Fernandez
+
 1.3.15 (2026-10-22)
 -------------------
 

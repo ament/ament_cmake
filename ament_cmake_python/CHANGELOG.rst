@@ -2,6 +2,9 @@
 Changelog for package ament_cmake_python
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.3.16 (2026-12-09)
+-------------------
+
 1.3.15 (2026-10-22)
 -------------------
 * fix<ament_cmake_package>: Fixed finding ament_cmake_core (`#645 <https://github.com/ament/ament_cmake//issues/645>`_) (`#648 <https://github.com/ament/ament_cmake//issues/648>`_)
