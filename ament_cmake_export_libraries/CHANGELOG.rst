@@ -2,6 +2,20 @@
 Changelog for package ament_cmake_export_libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix(ament_cmake_export_libraries): prevent lookup cache collisions (`#635 <https://github.com/ament/ament_cmake/issues/635>`_)
+  * fix(ament_cmake_export_libraries): prevent lookup cache collisions
+  * fix(ament_cmake_export_libraries): remove find_file fallback
+  ---------
+* Add rosdoc2 configuration to generate CMake API docs with CMinx (`#651 <https://github.com/ament/ament_cmake/issues/651>`_)
+  cminx markers are added to documentation sections of files.
+  Each package with a cmake/ directory gets a rosdoc2.yaml that sets
+  use_cminx, and its package.xml exports that file, so that rosdoc2
+  documents the CMake functions and macros from their CMinx comments.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Esteve Fernandez, R Kent James
+
 2.9.3 (2026-10-22)
 ------------------
 * Use the SPDX identifier Apache-2.0 in package.xml license tags (`#634 <https://github.com/ament/ament_cmake//issues/634>`_)

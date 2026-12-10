@@ -2,6 +2,16 @@
 Changelog for package ament_cmake_python
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add rosdoc2 configuration to generate CMake API docs with CMinx (`#651 <https://github.com/ament/ament_cmake/issues/651>`_)
+  cminx markers are added to documentation sections of files.
+  Each package with a cmake/ directory gets a rosdoc2.yaml that sets
+  use_cminx, and its package.xml exports that file, so that rosdoc2
+  documents the CMake functions and macros from their CMinx comments.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: R Kent James
+
 2.9.3 (2026-10-22)
 ------------------
 * fix<ament_cmake_package>: Fixed finding ament_cmake_core (`#645 <https://github.com/ament/ament_cmake//issues/645>`_)

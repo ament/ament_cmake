@@ -2,6 +2,31 @@
 Changelog for package ament_cmake_core
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Use file(REMOVE_RECURSE) in uninstall target (`#654 <https://github.com/ament/ament_cmake/issues/654>`_)
+  Remove empty directories with CMake's built-in command instead of
+  spawning a 'cmake -E remove_directory' process for each one.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Skip regenerating package templates on reconfigure (`#655 <https://github.com/ament/ament_cmake/issues/655>`_)
+  Reuse the generated templates.cmake instead of spawning Python on every
+  configure, unless the generator, interpreter, PYTHONPATH or a referenced
+  template changed.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Create symlinks without a process per file in symlink install (`#653 <https://github.com/ament/ament_cmake/issues/653>`_)
+  * Create symlinks without a process per file in symlink install
+  Generated-by: Anthropic Claude (Claude Code)
+  * Review feedback
+  ---------
+  Co-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>
+* Add rosdoc2 configuration to generate CMake API docs with CMinx (`#651 <https://github.com/ament/ament_cmake/issues/651>`_)
+  cminx markers are added to documentation sections of files.
+  Each package with a cmake/ directory gets a rosdoc2.yaml that sets
+  use_cminx, and its package.xml exports that file, so that rosdoc2
+  documents the CMake functions and macros from their CMinx comments.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Marcel, R Kent James
+
 2.9.3 (2026-10-22)
 ------------------
 * Use the SPDX identifier Apache-2.0 in package.xml license tags (`#634 <https://github.com/ament/ament_cmake//issues/634>`_)
