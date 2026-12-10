@@ -2,8 +2,8 @@
 Changelog for package ament_cmake_export_libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.9.4 (2026-12-09)
+------------------
 * fix(ament_cmake_export_libraries): prevent lookup cache collisions (`#635 <https://github.com/ament/ament_cmake/issues/635>`_)
   * fix(ament_cmake_export_libraries): prevent lookup cache collisions
   * fix(ament_cmake_export_libraries): remove find_file fallback

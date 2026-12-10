@@ -2,8 +2,8 @@
 Changelog for package ament_cmake_core
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.9.4 (2026-12-09)
+------------------
 * Use file(REMOVE_RECURSE) in uninstall target (`#654 <https://github.com/ament/ament_cmake/issues/654>`_)
   Remove empty directories with CMake's built-in command instead of
   spawning a 'cmake -E remove_directory' process for each one.

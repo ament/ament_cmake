@@ -2,8 +2,8 @@
 Changelog for package ament_cmake_include_directories
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.9.4 (2026-12-09)
+------------------
 * Add rosdoc2 configuration to generate CMake API docs with CMinx (`#651 <https://github.com/ament/ament_cmake/issues/651>`_)
   cminx markers are added to documentation sections of files.
   Each package with a cmake/ directory gets a rosdoc2.yaml that sets
