@@ -1,4 +1,4 @@
-foreach(mode IN ITEMS default targets)
+foreach(mode IN ITEMS default targets objects)
   set(prefix "${CMAKE_CURRENT_BINARY_DIR}/${mode}/install")
   foreach(stage IN ITEMS producer consumer)
     ament_add_test(${mode}_${stage}

@@ -3,7 +3,7 @@ project(auto_consumer C)
 
 find_package(auto_producer REQUIRED CONFIG PATHS "${CMAKE_INSTALL_PREFIX}" NO_DEFAULT_PATH)
 add_executable(consumer main.c)
-if(mode STREQUAL "targets")
+if(NOT mode STREQUAL "default")
   if(NOT auto_producer_TARGETS STREQUAL "auto_producer::headers;auto_producer::answer")
     message(FATAL_ERROR "Unexpected imported targets: ${auto_producer_TARGETS}")
   endif()

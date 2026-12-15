@@ -96,6 +96,7 @@ macro(ament_auto_package)
       install(
         TARGETS ${${PROJECT_NAME}_LIBRARIES}
         EXPORT ${PROJECT_NAME}Targets
+        OBJECTS DESTINATION lib/${PROJECT_NAME}
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
         RUNTIME DESTINATION bin
