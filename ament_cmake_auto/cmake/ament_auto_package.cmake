@@ -18,8 +18,10 @@
 # ``ament_package()``.
 #
 # :param EXPORT_LIBRARY_TARGETS: export libraries, including interface
-#   libraries, as CMake targets in the ``${PROJECT_NAME}::`` namespace
-#   instead of exporting library names. Consumers can link the imported
+#   libraries, as CMake targets instead of exporting library names.
+#   The namespace defaults to ``${PROJECT_NAME}::`` and follows any earlier
+#   call to ``ament_export_targets()``. The ``${PROJECT_NAME}AutoTargets``
+#   export set is reserved for this option. Consumers can link the imported
 #   targets directly or use ``${PROJECT_NAME}_TARGETS``. Declare dependencies
 #   of the link interface as build export dependencies in package.xml.
 #   MODULE libraries cannot be linked by downstream packages.
@@ -100,19 +102,27 @@ macro(ament_auto_package)
     endforeach()
 
     if(_ARG_AMENT_AUTO_PACKAGE_EXPORT_LIBRARY_TARGETS)
+      if("${PROJECT_NAME}AutoTargets" IN_LIST _AMENT_CMAKE_EXPORT_TARGETS)
+        message(FATAL_ERROR "EXPORT_LIBRARY_TARGETS reserves the export set "
+          "'${PROJECT_NAME}AutoTargets'. Use a different name for manual exports.")
+      endif()
       install(
         TARGETS ${${PROJECT_NAME}_LIBRARIES}
-        EXPORT ${PROJECT_NAME}Targets
+        EXPORT ${PROJECT_NAME}AutoTargets
         OBJECTS DESTINATION lib/${PROJECT_NAME}
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
         RUNTIME DESTINATION bin
       )
-      if("${without_interfaces}" STREQUAL "")
-        ament_export_targets(${PROJECT_NAME}Targets)
-      else()
-        ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
+      set(_auto_export_options "")
+      if(NOT "${without_interfaces}" STREQUAL "")
+        list(APPEND _auto_export_options HAS_LIBRARY_TARGET)
       endif()
+      # ament_export_targets() applies the last namespace to every export set.
+      if(DEFINED _AMENT_CMAKE_EXPORT_TARGETS_NAMESPACE)
+        list(APPEND _auto_export_options NAMESPACE "${_AMENT_CMAKE_EXPORT_TARGETS_NAMESPACE}")
+      endif()
+      ament_export_targets(${PROJECT_NAME}AutoTargets ${_auto_export_options})
     else()
       ament_export_libraries(${without_interfaces})
       install(
