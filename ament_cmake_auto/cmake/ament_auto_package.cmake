@@ -56,6 +56,25 @@
 # Export and install all library targets and install all executable
 # targets.
 #
+# **Migrating to target exports**
+#
+# With ``EXPORT_LIBRARY_TARGETS``, the package's own libraries no longer
+# appear in ``<package>_LIBRARIES`` by default. If some consumers still
+# use that variable, export the static or shared libraries they need
+# by name as well. Here ``auto_producer`` exports ``answer`` both ways.
+#
+# .. code-block:: cmake
+#
+#    ament_auto_add_library(answer STATIC answer.c)
+#    ament_export_libraries(answer)
+#    ament_auto_package(EXPORT_LIBRARY_TARGETS)
+#
+# This installs ``answer`` once. Existing consumers can keep using
+# ``auto_producer_LIBRARIES``. To switch an executable named ``app`` to
+# the target, use ``target_link_libraries(app PRIVATE auto_producer::answer)``.
+# Once all consumers have switched, remove ``ament_export_libraries(answer)`` to
+# skip the extra library lookup during ``find_package(auto_producer)``.
+#
 #]]
 # @public
 

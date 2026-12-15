@@ -1,4 +1,4 @@
-foreach(mode IN ITEMS default targets objects custom namespace)
+foreach(mode IN ITEMS default targets objects custom namespace migration)
   set(prefix "${CMAKE_CURRENT_BINARY_DIR}/${mode}/install")
   foreach(stage IN ITEMS producer consumer)
     set(test_command "")
@@ -20,4 +20,11 @@ foreach(mode IN ITEMS default targets objects custom namespace)
   endforeach()
   set_tests_properties(${mode}_producer PROPERTIES FIXTURES_SETUP ${mode})
   set_tests_properties(${mode}_consumer PROPERTIES FIXTURES_REQUIRED ${mode})
+  if(mode STREQUAL "migration" AND NOT CMAKE_CROSSCOMPILING)
+    ament_add_test(migration_legacy_consumer
+      COMMAND "${prefix}/bin/legacy_consumer${CMAKE_EXECUTABLE_SUFFIX}"
+      GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+    set_tests_properties(migration_consumer PROPERTIES FIXTURES_SETUP migration_installed)
+    set_tests_properties(migration_legacy_consumer PROPERTIES FIXTURES_REQUIRED migration_installed)
+  endif()
 endforeach()

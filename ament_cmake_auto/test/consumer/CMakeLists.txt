@@ -2,6 +2,17 @@ cmake_minimum_required(VERSION 3.12)
 project(auto_consumer C)
 
 find_package(auto_producer REQUIRED CONFIG PATHS "${CMAKE_INSTALL_PREFIX}" NO_DEFAULT_PATH)
+if(mode STREQUAL "targets" AND auto_producer_LIBRARIES)
+  message(FATAL_ERROR "Expected only target exports")
+endif()
+
+if(mode STREQUAL "migration")
+  add_executable(legacy_consumer main.c)
+  target_include_directories(legacy_consumer PRIVATE ${auto_producer_INCLUDE_DIRS})
+  target_link_libraries(legacy_consumer ${auto_producer_LIBRARIES})
+  install(TARGETS legacy_consumer DESTINATION bin)
+endif()
+
 add_executable(consumer main.c)
 if(NOT mode STREQUAL "default")
   if(mode STREQUAL "namespace")
