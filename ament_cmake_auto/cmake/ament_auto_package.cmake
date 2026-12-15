@@ -23,6 +23,7 @@
 #   targets directly or use ``${PROJECT_NAME}_TARGETS``. Declare dependencies
 #   of the link interface as build export dependencies in package.xml.
 #   MODULE libraries cannot be linked by downstream packages.
+#   With symlink installs, CMake copies exported libraries.
 # :type EXPORT_LIBRARY_TARGETS: option
 # :param INSTALL_TO_PATH: if set, install executables to `bin` so that
 #   they are available on the `PATH`.
@@ -76,6 +77,12 @@ macro(ament_auto_package)
   if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/include")
     ament_export_include_directories("include/${PROJECT_NAME}")
     install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
+    if(_ARG_AMENT_AUTO_PACKAGE_EXPORT_LIBRARY_TARGETS)
+      foreach(library_name ${${PROJECT_NAME}_LIBRARIES})
+        target_include_directories(${library_name} BEFORE INTERFACE
+          "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
+      endforeach()
+    endif()
   endif()
 
   # export and install all libraries
