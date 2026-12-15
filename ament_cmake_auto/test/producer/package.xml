@@ -1,0 +1,7 @@
+<package format="3">
+  <name>auto_producer</name>
+  <version>0.0.0</version>
+  <description>Test library exports from ament_cmake_auto.</description>
+  <maintainer email="mfc@autoware.org">Mete Fatih Cırıt</maintainer>
+  <license>Apache-2.0</license>
+</package>
