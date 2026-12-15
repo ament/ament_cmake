@@ -22,10 +22,15 @@
 #   The namespace defaults to ``${PROJECT_NAME}::`` and follows any earlier
 #   call to ``ament_export_targets()``. The ``${PROJECT_NAME}AutoTargets``
 #   export set is reserved for this option. Consumers can link the imported
-#   targets directly or use ``${PROJECT_NAME}_TARGETS``. Declare dependencies
-#   of the link interface as build export dependencies in package.xml.
+#   targets directly or use ``${PROJECT_NAME}_TARGETS``.
+#   Libraries linked by ``ament_auto_add_library()`` are transitive.
+#   Declare their packages with ``<depend>`` or both ``<build_depend>``
+#   and ``<build_export_depend>`` in package.xml. If a dependency is found
+#   separately, export it under its CMake name before calling this macro,
+#   for example ``ament_export_dependencies(Eigen3)`` for ``eigen``.
+#   Earlier manual export sets must not include or depend on these targets.
 #   MODULE libraries cannot be linked by downstream packages.
-#   With symlink installs, CMake copies exported libraries.
+#   On a clean symlink install, CMake copies exported libraries.
 # :type EXPORT_LIBRARY_TARGETS: option
 # :param INSTALL_TO_PATH: if set, install executables to `bin` so that
 #   they are available on the `PATH`.
