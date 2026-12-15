@@ -1,0 +1,18 @@
+foreach(mode IN ITEMS default targets)
+  set(prefix "${CMAKE_CURRENT_BINARY_DIR}/${mode}/install")
+  foreach(stage IN ITEMS producer consumer)
+    ament_add_test(${mode}_${stage}
+      COMMAND "${CMAKE_CTEST_COMMAND}"
+        --build-and-test "${CMAKE_CURRENT_SOURCE_DIR}/${stage}"
+          "${CMAKE_CURRENT_BINARY_DIR}/${mode}/${stage}"
+        --build-generator "${CMAKE_GENERATOR}"
+        --build-target install
+        --build-options
+          "-DCMAKE_INSTALL_PREFIX=${prefix}"
+          "-Dmode=${mode}"
+          "-DBUILD_TESTING=OFF"
+      GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+  endforeach()
+  set_tests_properties(${mode}_producer PROPERTIES FIXTURES_SETUP ${mode})
+  set_tests_properties(${mode}_consumer PROPERTIES FIXTURES_REQUIRED ${mode})
+endforeach()
