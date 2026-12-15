@@ -69,12 +69,12 @@ macro(ament_auto_add_library target)
   if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/include")
     if(ARG_INTERFACE)
       target_include_directories("${target}" INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:include>)
+        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+        "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
     else()
       target_include_directories("${target}" PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:include>)
+        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+        "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
     endif()
   endif()
   # link against other libraries of this package

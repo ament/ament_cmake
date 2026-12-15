@@ -17,6 +17,13 @@
 # extension point ``ament_auto_package`` and invoke
 # ``ament_package()``.
 #
+# :param EXPORT_LIBRARY_TARGETS: export libraries, including interface
+#   libraries, as CMake targets in the ``${PROJECT_NAME}::`` namespace
+#   instead of exporting library names. Consumers can link the imported
+#   targets directly or use ``${PROJECT_NAME}_TARGETS``. Declare dependencies
+#   of the link interface as build export dependencies in package.xml.
+#   MODULE libraries cannot be linked by downstream packages.
+# :type EXPORT_LIBRARY_TARGETS: option
 # :param INSTALL_TO_PATH: if set, install executables to `bin` so that
 #   they are available on the `PATH`.
 #   By default they are being installed into `lib/${PROJECT_NAME}`.
@@ -72,20 +79,33 @@ macro(ament_auto_package)
   endif()
 
   # export and install all libraries
-  if (_ARG_AMENT_AUTO_PACKAGE_EXPORT_LIBRARY_TARGETS)
-    # will export all libraries using modern cmake targets
-    list(APPEND ${PROJECT_NAME}_TARGETS "${${PROJECT_NAME}_LIBRARIES}")
-  else()
-    # old style library export
-    if(NOT ${PROJECT_NAME}_LIBRARIES STREQUAL "")
-      set(without_interfaces "")
-      foreach(library_name ${${PROJECT_NAME}_LIBRARIES})
-        get_target_property(library_type ${library_name} TYPE)
-        if(NOT "${library_type}" STREQUAL "INTERFACE_LIBRARY")
-          list(APPEND without_interfaces ${library_name})
-        endif()
-      endforeach()
+  if(NOT "${${PROJECT_NAME}_LIBRARIES}" STREQUAL "")
+    set(without_interfaces "")
+    foreach(library_name ${${PROJECT_NAME}_LIBRARIES})
+      get_target_property(library_type ${library_name} TYPE)
+      if(_ARG_AMENT_AUTO_PACKAGE_EXPORT_LIBRARY_TARGETS AND library_type STREQUAL "MODULE_LIBRARY")
+        message(FATAL_ERROR "EXPORT_LIBRARY_TARGETS requires linkable libraries, "
+          "but '${library_name}' is a MODULE library")
+      endif()
+      if(NOT "${library_type}" STREQUAL "INTERFACE_LIBRARY")
+        list(APPEND without_interfaces ${library_name})
+      endif()
+    endforeach()
 
+    if(_ARG_AMENT_AUTO_PACKAGE_EXPORT_LIBRARY_TARGETS)
+      install(
+        TARGETS ${${PROJECT_NAME}_LIBRARIES}
+        EXPORT ${PROJECT_NAME}Targets
+        ARCHIVE DESTINATION lib
+        LIBRARY DESTINATION lib
+        RUNTIME DESTINATION bin
+      )
+      if("${without_interfaces}" STREQUAL "")
+        ament_export_targets(${PROJECT_NAME}Targets)
+      else()
+        ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
+      endif()
+    else()
       ament_export_libraries(${without_interfaces})
       install(
         TARGETS ${without_interfaces}
@@ -94,18 +114,6 @@ macro(ament_auto_package)
         RUNTIME DESTINATION bin
       )
     endif()
-  endif()
-
-  # export all targets for downstream packages
-  if(NOT "${${PROJECT_NAME}_TARGETS}" STREQUAL "")
-    install(
-      TARGETS ${${PROJECT_NAME}_TARGETS}
-      EXPORT ${PROJECT_NAME}Targets
-      ARCHIVE DESTINATION lib
-      LIBRARY DESTINATION lib
-      RUNTIME DESTINATION bin
-    )
-    ament_export_targets(${PROJECT_NAME}Targets)
   endif()
 
   # install all executables
