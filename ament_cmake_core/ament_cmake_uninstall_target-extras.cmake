@@ -31,14 +31,10 @@ if(AMENT_CMAKE_UNINSTALL_TARGET)
     @ONLY
   )
 
-  if(NOT TARGET uninstall)
-    add_custom_target(uninstall)
-  endif()
-
-  if(NOT TARGET ${PROJECT_NAME}_uninstall)
-    # register uninstall target to run generated CMake script
-    add_custom_target(${PROJECT_NAME}_uninstall
-      COMMAND ${CMAKE_COMMAND} -P "${AMENT_CMAKE_UNINSTALL_TARGET_UNINSTALL_SCRIPT}")
-    add_dependencies(uninstall ${PROJECT_NAME}_uninstall)
-  endif()
+  # The uninstall target itself is only created when ament_package() is
+  # called, so that merely find_package()-ing ament_cmake_core (directly
+  # or as a dependency of another package) does not define an
+  # "uninstall" target in non-ament projects.
+  ament_register_extension("ament_package" "ament_cmake_core"
+    "uninstall_target/ament_cmake_uninstall_target_package_hook.cmake")
 endif()
