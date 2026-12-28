@@ -24,7 +24,12 @@
 function(install signature)
   string(TOUPPER "${signature}" signature)
 
-  if(signature STREQUAL "DIRECTORY")
+  if(signature STREQUAL "CODE" AND ARGC GREATER 1)
+    # Keep the script in one argument, including when it is empty.
+    cmake_parse_arguments(PARSE_ARGV 2 options "" "" "")
+    _install(CODE "${ARGV1}" ${options_UNPARSED_ARGUMENTS})
+    return()
+  elseif(signature STREQUAL "DIRECTORY")
     ament_cmake_symlink_install_directory(DIRECTORY ${ARGN})
     return()
   elseif(signature STREQUAL "FILES")

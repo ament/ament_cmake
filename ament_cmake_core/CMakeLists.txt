@@ -33,3 +33,12 @@ install(
   DIRECTORY cmake
   DESTINATION share/${PROJECT_NAME}
 )
+
+include(CTest)
+if(BUILD_TESTING)
+  add_test(NAME symlink_install_empty_code
+    COMMAND "${CMAKE_CTEST_COMMAND}" --build-and-test
+      "${CMAKE_CURRENT_SOURCE_DIR}/test/symlink_install_code"
+      "${CMAKE_CURRENT_BINARY_DIR}/test/symlink_install_code"
+      --build-generator "${CMAKE_GENERATOR}" --build-target install)
+endif()
